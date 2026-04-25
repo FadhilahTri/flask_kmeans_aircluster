@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AirCluster - K-Means Penumpang Pesawat{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #f72585;
+            --accent: #4cc9f0;
+            --dark: #1a1a2e;
+            --card-bg: #ffffff;
+        }
+        body { background: #f0f4ff; font-family: 'Segoe UI', sans-serif; }
+        .navbar-brand { font-weight: 800; font-size: 1.4rem; letter-spacing: 1px; }
+        .navbar { background: linear-gradient(135deg, var(--dark), #16213e) !important; }
+        .navbar .nav-link { color: rgba(255,255,255,0.85) !important; font-weight: 500; }
+        .navbar .nav-link:hover { color: var(--accent) !important; }
+        .badge-primary { background: var(--primary); }
+        .section-title { font-weight: 800; color: var(--dark); border-left: 5px solid var(--primary); padding-left: 12px; margin-bottom: 20px; }
+        .card { border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(67,97,238,0.08); }
+        .card-header { border-radius: 16px 16px 0 0 !important; font-weight: 700; }
+        .btn-primary { background: var(--primary); border: none; border-radius: 10px; font-weight: 600; }
+        .btn-primary:hover { background: #3451d1; }
+        .btn-danger { border-radius: 10px; font-weight: 600; }
+        footer { background: var(--dark); color: rgba(255,255,255,0.7); padding: 30px 0; margin-top: 60px; }
+        .stat-card { border-left: 4px solid var(--primary); }
+        .alert { border-radius: 12px; }
+        .table th { background: #eef0ff; color: var(--dark); font-weight: 700; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand text-white" href="/">
+            <i class="bi bi-airplane-fill text-info me-2"></i>AirCluster
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house me-1"></i>Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="/about"><i class="bi bi-info-circle me-1"></i>Tentang</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for cat, msg in messages %}
+                <div class="alert alert-{{ cat }} alert-dismissible fade show">{{ msg }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    <div class="container text-center">
+        <p class="mb-1"><i class="bi bi-airplane-fill text-info me-2"></i><strong>AirCluster</strong> — K-Means Clustering Penumpang Pesawat</p>
+        <small>Dibuat menggunakan Python · Flask · Scikit-learn · Bootstrap 5</small>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

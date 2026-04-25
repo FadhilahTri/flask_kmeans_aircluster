@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Preview Data & Analisis K Optimal{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <a href="/" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Kembali</a>
+    <div>
+        <h3 class="fw-bold mb-0">Preview Data & Analisis</h3>
+        <small class="text-muted">Eksplorasi dataset dan tentukan jumlah cluster optimal</small>
+    </div>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center">
+            <div class="fs-2 fw-black text-primary">{{ "{:,}".format(n_rows) }}</div>
+            <small class="text-muted fw-semibold">Total Data</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center" style="border-left-color:#f72585;">
+            <div class="fs-2 fw-black" style="color:#f72585;">{{ n_cols }}</div>
+            <small class="text-muted fw-semibold">Total Kolom</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center" style="border-left-color:#4cc9f0;">
+            <div class="fs-2 fw-black" style="color:#4cc9f0;">{{ features|length }}</div>
+            <small class="text-muted fw-semibold">Fitur Clustering</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center" style="border-left-color:#7209b7;">
+            <div class="fs-2 fw-black" style="color:#7209b7;">{{ best_k }}</div>
+            <small class="text-muted fw-semibold">K Rekomendasi</small>
+        </div>
+    </div>
+</div>
+
+<!-- Data Preview -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white"><i class="bi bi-table me-2"></i>Preview Data (10 Baris Pertama)</div>
+    <div class="card-body p-0">
+        <div class="table-responsive" style="max-height:300px; overflow-y:auto;">
+            {{ preview | safe }}
+        </div>
+    </div>
+</div>
+
+<!-- Elbow & Silhouette Charts -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-white border-bottom">
+                <h6 class="fw-bold mb-0"><i class="bi bi-bezier2 text-primary me-2"></i>Metode Elbow (WCSS)</h6>
+            </div>
+            <div class="card-body text-center">
+                <img src="data:image/png;base64,{{ elbow_img }}" class="img-fluid rounded" alt="Elbow Method">
+                <p class="text-muted small mt-2">Cari titik "siku" — saat penurunan inertia mulai melambat.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-white border-bottom">
+                <h6 class="fw-bold mb-0"><i class="bi bi-activity text-danger me-2"></i>Silhouette Score</h6>
+            </div>
+            <div class="card-body text-center">
+                <img src="data:image/png;base64,{{ silhouette_img }}" class="img-fluid rounded" alt="Silhouette">
+                <div class="alert alert-success py-2 mt-2 mb-0">
+                    <i class="bi bi-check-circle me-1"></i>
+                    K terbaik menurut Silhouette Score: <strong>K = {{ best_k }}</strong>
+                    (score = {{ best_score }})
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistik Deskriptif -->
+<div class="card mb-4">
+    <div class="card-header bg-white border-bottom">
+        <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart-line text-info me-2"></i>Statistik Deskriptif Fitur</h6>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">{{ stats | safe }}</div>
+    </div>
+</div>
+
+<!-- Clustering Form -->
+<div class="card border-primary">
+    <div class="card-header bg-primary text-white">
+        <h6 class="fw-bold mb-0"><i class="bi bi-sliders me-2"></i>Jalankan K-Means Clustering</h6>
+    </div>
+    <div class="card-body">
+        <form action="/cluster" method="post" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Jumlah Cluster (K)</label>
+                <input type="range" class="form-range" name="k" id="kRange" min="2" max="8"
+                       value="{{ best_k }}" oninput="document.getElementById('kVal').textContent = this.value">
+                <div class="text-center">
+                    <span class="badge bg-primary px-3 py-2 fs-6" id="kVal">{{ best_k }}</span>
+                    <small class="d-block text-muted mt-1">cluster</small>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="alert alert-info py-2 mb-0">
+                    <i class="bi bi-lightbulb me-1"></i>
+                    Berdasarkan analisis, <strong>K = {{ best_k }}</strong> adalah pilihan optimal
+                    dengan Silhouette Score = <strong>{{ best_score }}</strong>.
+                </div>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100 btn-lg">
+                    <i class="bi bi-play-fill me-2"></i>Jalankan Clustering
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

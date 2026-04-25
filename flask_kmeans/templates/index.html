@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}AirCluster - Beranda{% endblock %}
+{% block extra_css %}
+<style>
+    .hero { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+        color: white; padding: 70px 0 60px; border-radius: 0 0 40px 40px; margin-top: -16px; }
+    .hero h1 { font-size: 2.4rem; font-weight: 900; line-height: 1.2; }
+    .hero p { font-size: 1.1rem; opacity: 0.85; }
+    .feature-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 14px; }
+    .upload-zone { border: 2.5px dashed #4361ee; border-radius: 20px; padding: 36px; background: #f7f9ff; text-align: center; cursor: pointer; transition: 0.3s; }
+    .upload-zone:hover { background: #eef0ff; border-color: #f72585; }
+    .step-badge { background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="hero mb-5">
+    <div class="container text-center">
+        <div class="mb-3">
+            <span class="badge bg-info text-dark px-3 py-2 rounded-pill fw-semibold">
+                <i class="bi bi-cpu me-1"></i> Unsupervised Machine Learning
+            </span>
+        </div>
+        <h1 class="mb-3">Clustering Data Penumpang Pesawat<br>
+            <span style="color:#4cc9f0;">Menggunakan K-Means</span>
+        </h1>
+        <p class="mb-4 mx-auto" style="max-width:600px;">
+            Kelompokkan penumpang berdasarkan kepuasan dan kualitas layanan penerbangan
+            secara otomatis menggunakan algoritma K-Means Clustering.
+        </p>
+        <a href="#upload-section" class="btn btn-light btn-lg fw-bold rounded-pill px-4">
+            <i class="bi bi-upload me-2"></i>Mulai Analisis
+        </a>
+    </div>
+</div>
+
+<!-- Features Row -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <div class="feature-icon bg-primary bg-opacity-10"><i class="bi bi-database text-primary"></i></div>
+            <h5 class="fw-bold">Upload Dataset</h5>
+            <p class="text-muted mb-0">Upload dataset CSV penumpang pesawat Anda, atau gunakan dataset bawaan Airline Passenger Satisfaction.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <div class="feature-icon bg-danger bg-opacity-10"><i class="bi bi-graph-up text-danger"></i></div>
+            <h5 class="fw-bold">Analisis Optimal K</h5>
+            <p class="text-muted mb-0">Tentukan jumlah cluster terbaik menggunakan Elbow Method dan Silhouette Score secara otomatis.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <div class="feature-icon bg-info bg-opacity-10"><i class="bi bi-pie-chart text-info"></i></div>
+            <h5 class="fw-bold">Visualisasi Hasil</h5>
+            <p class="text-muted mb-0">Lihat hasil clustering dalam bentuk scatter plot, radar chart, dan distribusi cluster yang interaktif.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Section -->
+<div id="upload-section" class="card p-4 mb-5">
+    <h4 class="section-title"><i class="bi bi-cloud-upload me-2"></i>Upload Dataset / Gunakan Dataset Default</h4>
+    <div class="row g-4">
+        <!-- Upload File -->
+        <div class="col-md-6">
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="upload-zone mb-3" onclick="document.getElementById('fileInput').click()">
+                    <i class="bi bi-file-earmark-spreadsheet text-primary" style="font-size:2.5rem;"></i>
+                    <p class="mt-2 mb-1 fw-semibold">Klik atau seret file CSV ke sini</p>
+                    <small class="text-muted">Format: .csv — kolom harus mencakup fitur layanan penerbangan</small>
+                    <input type="file" id="fileInput" name="file" accept=".csv" style="display:none"
+                           onchange="document.getElementById('fileName').textContent = this.files[0]?.name || 'Belum ada file'">
+                    <div id="fileName" class="mt-2 text-primary fw-bold small">Belum ada file dipilih</div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-upload me-2"></i>Upload & Analisis
+                </button>
+            </form>
+        </div>
+        <!-- Default Dataset -->
+        <div class="col-md-6">
+            <div class="card h-100 p-4" style="background:#f7f9ff; border: 2px solid #e0e7ff;">
+                <h6 class="fw-bold text-primary mb-3"><i class="bi bi-star-fill me-2"></i>Dataset Bawaan</h6>
+                <p class="text-muted small">
+                    Dataset <strong>Airline Passenger Satisfaction</strong> dari Kaggle —
+                    berisi <strong>25.976 data penumpang</strong> dengan 22 fitur layanan penerbangan
+                    termasuk kepuasan inflight wifi, makanan, kenyamanan kursi, dan lainnya.
+                </p>
+                <ul class="small text-muted ps-3">
+                    <li>Inflight wifi service</li>
+                    <li>Seat comfort & Entertainment</li>
+                    <li>Food and drink</li>
+                    <li>On-board & Inflight service</li>
+                    <li>Dan 10 fitur lainnya...</li>
+                </ul>
+                <form action="/upload" method="post" class="mt-auto">
+                    <input type="hidden" name="use_default" value="1">
+                    <button type="submit" class="btn btn-outline-primary w-100 fw-bold">
+                        <i class="bi bi-play-circle me-2"></i>Gunakan Dataset Bawaan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Steps -->
+<div class="card p-4">
+    <h5 class="section-title"><i class="bi bi-list-ol me-2"></i>Langkah-langkah Analisis K-Means</h5>
+    <div class="row g-3">
+        {% for step in [
+            ('Upload Dataset CSV', 'Unggah data penumpang pesawat dengan fitur layanan penerbangan.', 'bi-cloud-upload'),
+            ('Preprocessing Data', 'Hapus data duplikat, tangani missing values, dan normalisasi fitur menggunakan StandardScaler.', 'bi-funnel'),
+            ('Tentukan K Optimal', 'Analisis grafik Elbow Method dan Silhouette Score untuk memilih jumlah cluster terbaik.', 'bi-graph-up'),
+            ('Jalankan K-Means', 'Pilih nilai K dan algoritma K-Means akan mengelompokkan penumpang secara otomatis.', 'bi-cpu'),
+            ('Interpretasi Hasil', 'Analisis profil setiap cluster dan visualisasikan pola kepuasan penumpang.', 'bi-bar-chart')
+        ] %}
+        <div class="col-md-6 col-lg-4">
+            <div class="d-flex gap-3 align-items-start">
+                <div class="step-badge mt-1">{{ loop.index }}</div>
+                <div>
+                    <h6 class="fw-bold mb-1"><i class="bi {{ step[2] }} text-primary me-1"></i>{{ step[0] }}</h6>
+                    <p class="text-muted small mb-0">{{ step[1] }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

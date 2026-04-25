@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Tentang AirCluster{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Tentang Aplikasi</h3>
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card p-4 mb-4">
+            <h5 class="section-title">Deskripsi Proyek</h5>
+            <p>
+                <strong>AirCluster</strong> adalah aplikasi web berbasis <strong>Flask</strong> yang menerapkan algoritma
+                <strong>K-Means Clustering</strong> untuk mengelompokkan penumpang pesawat berdasarkan data kepuasan
+                dan kualitas layanan penerbangan.
+            </p>
+            <p>Aplikasi ini dikembangkan sebagai implementasi studi kasus pada Modul Praktikum
+                Kecerdasan Buatan (BAB 6: Clustering dengan K-Means), Teknik Informatika, Universitas Bale Bandung.</p>
+        </div>
+        <div class="card p-4">
+            <h5 class="section-title">Dataset</h5>
+            <p><strong>Airline Passenger Satisfaction</strong> (Kaggle)</p>
+            <ul class="text-muted">
+                <li>Jumlah data: ~25.976 penumpang</li>
+                <li>Fitur: 22 kolom (layanan wifi, makanan, kenyamanan kursi, dll.)</li>
+                <li>Label: Satisfied / Neutral or Dissatisfied</li>
+                <li>Sumber: <a href="https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction" target="_blank">Kaggle</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card p-4 mb-4">
+            <h5 class="section-title">Teknologi</h5>
+            <ul class="list-unstyled">
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Flask</strong> — Web Framework</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Scikit-learn</strong> — K-Means Algorithm</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Pandas & NumPy</strong> — Data Processing</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Matplotlib & Seaborn</strong> — Visualization</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Bootstrap 5</strong> — UI Framework</li>
+            </ul>
+        </div>
+        <div class="card p-4">
+            <h5 class="section-title">Algoritma</h5>
+            <ol class="text-muted small">
+                <li>Tentukan jumlah cluster K</li>
+                <li>Pilih K centroid secara acak</li>
+                <li>Hitung jarak Euclidean setiap data ke centroid</li>
+                <li>Kelompokkan data ke centroid terdekat</li>
+                <li>Perbarui centroid (rata-rata cluster)</li>
+                <li>Ulangi hingga konvergen</li>
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -15,7 +15,12 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.secret_key = 'kmeans_airline_secret_key'
-UPLOAD_FOLDER = 'uploads'
+
+import tempfile
+# Use a temporary directory for uploads and matplotlib config for Vercel deployment
+UPLOAD_FOLDER = os.path.join(tempfile.gettempdir(), 'uploads')
+os.environ['MPLCONFIGDIR'] = os.path.join(tempfile.gettempdir(), 'matplotlib')
+
 ALLOWED_EXTENSIONS = {'csv'}
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
